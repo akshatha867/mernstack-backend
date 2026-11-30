@@ -3,15 +3,15 @@ import userModel from "../../model/userModel.js";
 import { send, setErrMsg } from "../../helper/responseHelper.js";
 import { RESPONSE } from "../../config/global.js";
 import { BASE_URL, ROLE, STATUS } from "../../config/constant.js";
-import { authenticate } from "../../middleware/authenticate.js";
+//import { authenticate } from "../../middleware/authenticate.js";
 
 let router = Router();
 
-export default router.get("/", authenticate, async (req, res) => {
+export default router.get("/", async (req, res) => {
   try {
-    if(req.user.role!==ROLE.TEACHER  ){
-        return send(res,RESPONSE.ACCESS_DENIED);
-    }
+    // if(req.user.role!==ROLE.TEACHER  ){
+    //     return send(res,RESPONSE.ACCESS_DENIED);
+    // }
 
     let { student_id, search } = req.query;
 
@@ -43,7 +43,7 @@ export default router.get("/", authenticate, async (req, res) => {
 
     let studentData = data.map((item)=>{
       return{
-        ...item.toJSON(),  //all data will come
+        ...item.toJSON() ,  //all data will come
         image:item.image ? BASE_URL + "uploads/" + item.image : "null",
       }
     })
